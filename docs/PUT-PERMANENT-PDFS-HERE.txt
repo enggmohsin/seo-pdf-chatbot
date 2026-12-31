@@ -1,0 +1,1 @@
+PDFs in this folder are loaded every time the app starts, so they survive Render restarts.

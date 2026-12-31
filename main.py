@@ -1,4 +1,4 @@
-"""Web server: upload PDFs, ask questions. Run with: python main.py"""
+﻿"""Web server: upload PDFs, ask questions. Run with: python main.py"""
 import logging
 import os
 import re
@@ -30,8 +30,6 @@ app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None
 
 def check_password(x_password: str = Header(default="")):
     if not APP_PASSWORD:
-        if os.getenv("RENDER"):  # Render sets this: never run open to the internet
-            raise HTTPException(503, "Set APP_PASSWORD in the Render dashboard first.")
         return
     if not secrets.compare_digest(x_password.encode(), APP_PASSWORD.encode()):
         raise HTTPException(401, "Wrong password.")
